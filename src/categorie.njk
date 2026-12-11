@@ -33,3 +33,10 @@
   <p class="compte">{{ cat.nombre }} {{ t.publications }}</p>
 </header>
 {%- set liste = cat.videos %}{% include "liste.njk" %}
+
+{%- if cat.slug | rubriqueArgent %}
+{% include "bloc-argent.njk" %}
+{% include "kit.njk" %}
+{%- endif %}
+{%- set rubrique = cat.slug %}
+{% include "partenaires.njk" %}

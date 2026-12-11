@@ -3,7 +3,7 @@
 
   "nom": "NeoMystère",
   "devise": "Ce qu'on ne te dit pas.",
-  "description": "Mystères documentés, archives déclassifiées, phénomènes inexpliqués et faits concrets sur l'intelligence artificielle, toujours à partir d'une source réelle.",
+  "description": "Protège ton argent des arnaques et de la surveillance, et découvre les mystères que l'histoire a laissés de côté. Toujours à partir d'une source réelle.",
   "langue": "fr",
   "locale": "fr_FR",
 
@@ -15,27 +15,39 @@
   "newsletter": {
     "url": "https://neomystere.kit.com/",
     "titre": "La newsletter NeoMystère",
-    "texte": "Chaque dossier complet, directement dans ta boîte mail. Gratuit, désinscription en un clic.",
+    "texte": "Chaque soir à 18h, le dossier complet de la vidéo du jour dans ta boîte mail : les arnaques qui circulent, ce qui change pour ton argent, les mystères documentés. Gratuit, désinscription en un clic.",
     "bouton": "Je m'inscris"
   },
 
-  "_aide_partenaires": "Deux encarts. Mettre \"actif\": false pour en masquer un. La mention « lien partenaire » est toujours ajoutée automatiquement.",
+  "_aide_partenaires": "Encarts partenaires. 'categories' = rubriques où l'encart s'affiche (sur l'accueil et le guide, tous les encarts actifs s'affichent). Mettre \"actif\": false pour en masquer un. La mention « lien partenaire » est toujours ajoutée automatiquement.",
   "partenaires": [
     {
       "actif": true,
-      "titre": "[À REMPLIR] Nom du partenaire 1",
-      "texte": "[À REMPLIR] Une phrase qui présente le produit ou le service recommandé.",
-      "lien": "https://exemple.com/?ref=neomystere",
-      "bouton": "Découvrir"
+      "titre": "NordVPN",
+      "texte": "Chiffre ta connexion sur les Wi-Fi publics (gare, hôtel, café) et limite le pistage de ta navigation. L'outil que nous recommandons pour consulter tes comptes en déplacement.",
+      "lien": "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=136873&url_id=1172",
+      "bouton": "Voir l'offre NordVPN",
+      "categories": ["argent-surveillance", "arnaques", "intelligence-artificielle"]
     },
     {
       "actif": true,
-      "titre": "[À REMPLIR] Nom du partenaire 2",
-      "texte": "[À REMPLIR] Une phrase qui présente le produit ou le service recommandé.",
-      "lien": "https://exemple.com/?ref=neomystere-2",
-      "bouton": "Découvrir"
+      "titre": "Audible",
+      "texte": "Les grands récits d'histoire, d'archéologie et de mystère, à écouter partout. Idéal pour aller plus loin que nos dossiers.",
+      "lien": "https://www.amazon.fr/hz/audible/mlp?actionCode=AMSTM1450129210001&tag=IDneomystere-21",
+      "bouton": "Découvrir Audible",
+      "categories": ["civilisations-perdues", "archives-declassifiees", "phenomenes-inexpliques", "autres"]
     }
   ],
+
+  "_aide_kit": "Le kit payant. Mettre le lien de la page de vente dans 'lien' puis \"actif\": true pour l'afficher sur l'accueil, le guide et les pages argent / arnaques.",
+  "kit": {
+    "actif": false,
+    "titre": "Le kit « Protège ton Épargne 2026 »",
+    "texte": "Le plan d'action complet, étape par étape, pour mettre ton argent à l'abri des arnaques, des frais cachés et des changements qui arrivent.",
+    "prix": "9,99 €",
+    "lien": "",
+    "bouton": "Je télécharge le kit"
+  },
 
   "reseaux": {
     "youtube": "",
@@ -49,6 +61,18 @@
 
   "_aide_categories": "Rangement automatique du champ 'pilier'. Le site cherche ces mots-clés (sans accents, en minuscules) dans le pilier, dans l'ordre des catégories ci-dessous ; la première qui correspond l'emporte. Sinon : « Autres ». Pour forcer un pilier précis, l'ajouter dans 'piliers_forces'.",
   "categories": [
+    {
+      "slug": "argent-surveillance",
+      "nom": "Argent & surveillance",
+      "description": "Euro numérique, traçage des paiements, banques, épargne : ce qui change pour ton argent et comment le protéger.",
+      "mots_cles": ["argent", "finance", "financ", "epargne", "banque", "bancaire", "monnaie", "euro numerique", "cbdc", "cash", "especes", "controle", "tracage", "surveillance", "impot", "fisc", "retraite", "crypto", "bitcoin", "economi", "inflation"]
+    },
+    {
+      "slug": "arnaques",
+      "nom": "Arnaques",
+      "description": "Faux conseillers, SMS piégés, fausses offres : les escroqueries qui circulent et les réflexes pour ne pas se faire avoir.",
+      "mots_cles": ["arnaque", "escroquer", "escroc", "fraude", "phishing", "vishing", "hameconnage", "piratage"]
+    },
     {
       "slug": "intelligence-artificielle",
       "nom": "Intelligence artificielle",
@@ -71,11 +95,11 @@
       "slug": "phenomenes-inexpliques",
       "nom": "Phénomènes inexpliqués",
       "description": "Phénomènes étranges, disparitions et observations que la science explique mal ou pas encore.",
-      "mots_cles": ["phenomene", "inexplique", "paranormal", "ovni", "ovnis", "ufo", "mystere", "etrange", "disparition", "fantome", "nature", "ciel", "ocean"]
+      "mots_cles": ["phenomene", "inexplique", "paranormal", "ovni", "ovnis", "ufo", "mystere", "etrange", "disparition", "fantome", "nature", "ciel", "ocean", "anomalie", "antarctique", "espace", "prophetie", "nostradamus", "prediction"]
     }
   ],
   "_aide_ordre_menu": "Ordre d'affichage des catégories dans le menu et sur l'accueil (indépendant de l'ordre de rangement ci-dessus).",
-  "ordre_menu": ["civilisations-perdues", "archives-declassifiees", "phenomenes-inexpliques", "intelligence-artificielle", "autres"],
+  "ordre_menu": ["argent-surveillance", "arnaques", "civilisations-perdues", "archives-declassifiees", "phenomenes-inexpliques", "intelligence-artificielle", "autres"],
   "categorie_autres": {
     "slug": "autres",
     "nom": "Autres",

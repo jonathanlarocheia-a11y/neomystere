@@ -1,0 +1,8 @@
+{%- if site.kit %}
+<aside class="encart encart--kit" aria-labelledby="titre-kit">
+  <p class="etiquette-partenaire">Notre kit · {{ site.kit.prix }}</p>
+  <h2 id="titre-kit" class="encart__titre">{{ site.kit.titre }}</h2>
+  <p>{{ site.kit.texte }}</p>
+  <a class="bouton" href="{{ site.kit.lien }}" rel="noopener">{{ site.kit.bouton }}</a>
+</aside>
+{%- endif %}

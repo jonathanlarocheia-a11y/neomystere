@@ -10,6 +10,7 @@ export default function () {
     ...r,
     url,
     partenaires: (r.partenaires || []).filter((p) => p.actif),
+    kit: r.kit && r.kit.actif && r.kit.lien ? r.kit : null,
     annee: new Date().getFullYear(),
     construitLe: new Date().toISOString(),
   };

@@ -86,6 +86,10 @@
   {%- endif %}
 </article>
 
+{%- set argent = video.categorie.slug | rubriqueArgent %}
+{% include "appel-newsletter.njk" %}
+{%- if argent %}{% include "kit.njk" %}{% endif %}
+{%- set rubrique = video.categorie.slug %}
 {% include "partenaires.njk" %}
 
 {%- set proches = cat.videos | autres(video.id, 4) %}
