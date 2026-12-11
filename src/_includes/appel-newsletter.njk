@@ -4,4 +4,5 @@
   <p>{% if argent %}Chaque soir à 18h, tu reçois le dossier du jour : les arnaques qui circulent, ce qui change pour ton argent et comment te protéger.{% else %}Chaque soir à 18h, le dossier complet de la vidéo du jour dans ta boîte mail.{% endif %} Gratuit, désinscription en un clic.</p>
   <a class="bouton" href="{{ site.newsletter.url }}?utm_source=site&utm_medium=article" rel="noopener">{{ site.newsletter.bouton }}</a>
   {%- if argent %}<p class="encart__second"><a href="/proteger-ton-argent/">Lire aussi le guide « Protège ton argent » →</a></p>{% endif %}
+  {%- if site.soutien %}<p class="encart__second"><a href="{{ site.soutien.lien }}" rel="noopener">{{ site.soutien.bouton }} →</a></p>{% endif %}
 </aside>

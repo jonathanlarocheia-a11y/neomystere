@@ -164,6 +164,7 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .bloc-argent__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; }
 .encart--appel { margin: 2.5rem auto 0; max-width: var(--lecture); border-color: var(--or); text-align: center; background: linear-gradient(160deg, #1a2547, var(--encre) 70%); }
 .encart__second { margin: .9rem 0 0 !important; font-size: .9rem; }
+.encart--soutien { margin: 1.25rem auto 0; max-width: var(--lecture); text-align: center; }
 .encart--kit { margin: 2rem auto 0; max-width: var(--lecture); border-color: var(--or); }
 .sommaire { margin: 1.5rem 0; padding: .8rem 1.2rem; border: 1px solid var(--trait); border-radius: 10px; background: var(--encre); }
 .sommaire ol { margin: 0; padding-left: 1.2rem; }

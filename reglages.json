@@ -49,6 +49,15 @@
     "bouton": "Je télécharge le kit"
   },
 
+  "_aide_soutien": "Bouton « Soutenir » à prix libre (remplace Patreon). Mettre un lien de paiement (par ex. un lien de paiement Stripe à montant libre) dans 'lien' puis \"actif\": true.",
+  "soutien": {
+    "actif": false,
+    "titre": "Soutiens NeoMystère",
+    "texte": "Tout est gratuit ici, sans publicité. Si nos dossiers t'ont été utiles, tu peux soutenir le projet du montant que tu veux, une fois ou chaque mois.",
+    "lien": "",
+    "bouton": "Je soutiens NeoMystère"
+  },
+
   "reseaux": {
     "youtube": "",
     "tiktok": "",

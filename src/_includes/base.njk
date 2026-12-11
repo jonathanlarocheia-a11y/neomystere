@@ -75,6 +75,7 @@
     <p class="pied__devise">{{ site.nom }} — {{ site.devise }}</p>
     <ul class="pied__liens">
       <li><a href="/proteger-ton-argent/">Protège ton argent</a></li>
+      {%- if site.soutien %}<li><a href="{{ site.soutien.lien }}" rel="noopener">Soutenir</a></li>{% endif %}
       <li><a href="/videos/">{{ t.toutes }}</a></li>
       <li><a href="/a-propos/">{{ t.a_propos }}</a></li>
       <li><a href="/mentions-legales/">{{ t.mentions }}</a></li>
