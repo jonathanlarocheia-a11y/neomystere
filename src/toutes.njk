@@ -1,0 +1,12 @@
+---
+layout: base.njk
+permalink: /videos/
+titrePage: Toutes les publications
+descriptionPage: "Toutes les vidéos et tous les dossiers de NeoMystère, du plus récent au plus ancien."
+---
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="/">{{ t.accueil }}</a> <span aria-hidden="true">›</span> {{ t.toutes }}</nav>
+<header class="entete-page">
+  <h1>{{ t.toutes }}</h1>
+  <p class="compte">{{ videos.length }} {{ t.publications }}</p>
+</header>
+{%- set liste = videos %}{% include "liste.njk" %}

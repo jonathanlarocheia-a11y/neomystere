@@ -1,0 +1,5 @@
+<article class="carte">
+  <p class="carte__meta"><a class="pastille" href="/{{ v.categorie.slug }}/">{{ v.categorie.nom }}</a> <time datetime="{{ v.date }}">{{ v.date | dateFr }}</time></p>
+  <h3 class="carte__titre"><a href="{{ v.url }}">{{ v.titre }}</a></h3>
+  <p class="carte__accroche">{{ v.accroche }}</p>
+</article>

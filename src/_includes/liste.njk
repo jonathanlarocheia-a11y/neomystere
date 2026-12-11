@@ -1,0 +1,7 @@
+{%- if liste.length %}
+<div class="grille">
+{%- for v in liste %}{% include "carte.njk" %}{% endfor %}
+</div>
+{%- else %}
+<p class="vide">{{ t.aucune }}</p>
+{%- endif %}

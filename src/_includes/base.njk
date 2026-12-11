@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ site.langue }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set titreComplet = (titrePage + " | " + site.nom) if titrePage else (site.nom + " — " + site.devise) %}
+{%- set descriptionPage = descriptionPage or site.description %}
+{%- set canonique = page.url | absolu(site.url) %}
+{%- set imagePartage = "/assets/og-default.jpg" | absolu(site.url) %}
+<title>{{ titreComplet }}</title>
+<meta name="description" content="{{ descriptionPage }}">
+<link rel="canonical" href="{{ canonique }}">
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<meta property="og:site_name" content="{{ site.nom }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ typeOg or 'website' }}">
+<meta property="og:title" content="{{ titrePage or site.nom }}">
+<meta property="og:description" content="{{ descriptionPage }}">
+<meta property="og:url" content="{{ canonique }}">
+<meta property="og:image" content="{{ imagePartage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.nom }} — {{ site.devise }}">
+{%- if video %}
+<meta property="article:published_time" content="{{ video.date }}">
+<meta property="article:modified_time" content="{{ video.modifieLe }}">
+<meta property="article:section" content="{{ video.categorie.nom }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1022">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.nom }}" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+{%- for bloc in jsonld %}
+<script type="application/ld+json">{{ bloc | jsonLd | safe }}</script>
+{%- endfor %}
+{%- if site.goatcounter %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{%- endif %}
+</head>
+<body>
+<a class="evitement" href="#contenu">{{ t.aller_contenu }}</a>
+<header class="entete">
+  <div class="largeur entete__barre">
+    <a class="marque" href="/" aria-label="{{ site.nom }} — {{ t.accueil }}">
+      {#- EMPLACEMENT DU LOGO : remplacer le fichier src/assets/logo.svg (voir README) #}
+      <img class="marque__logo" src="/assets/logo.svg" alt="" width="44" height="44">
+      <span class="marque__texte"><span class="marque__nom">{{ site.nom }}</span><span class="marque__devise">{{ site.devise }}</span></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        {%- for c in categories %}{% if c.nombre > 0 or c.slug != site.categorie_autres.slug %}
+        <li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.nom }}</a></li>
+        {%- endif %}{% endfor %}
+        <li><a href="/a-propos/"{% if page.url == '/a-propos/' %} aria-current="page"{% endif %}>{{ t.a_propos }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="largeur">
+{{ content | safe }}
+
+{% include "newsletter.njk" %}
+</main>
+
+<footer class="pied">
+  <div class="largeur">
+    <p class="mention-ia">{{ site.mention_ia }}</p>
+    <p class="pied__devise">{{ site.nom }} — {{ site.devise }}</p>
+    <ul class="pied__liens">
+      <li><a href="/videos/">{{ t.toutes }}</a></li>
+      <li><a href="/a-propos/">{{ t.a_propos }}</a></li>
+      <li><a href="/mentions-legales/">{{ t.mentions }}</a></li>
+      <li><a href="/confidentialite/">{{ t.confidentialite }}</a></li>
+      <li><a href="/feed.xml">{{ t.rss }}</a></li>
+      <li><a href="{{ site.newsletter.url }}" rel="noopener">Newsletter</a></li>
+      {%- for nom, lien in site.reseaux %}{% if lien %}
+      <li><a href="{{ lien }}" rel="noopener me">{{ nom | capitalize }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    <p class="pied__copyright">© {{ site.annee }} {{ site.nom }}</p>
+  </div>
+</footer>
+</body>
+</html>

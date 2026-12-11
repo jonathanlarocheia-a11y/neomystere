@@ -1,0 +1,19 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- set reelles = videos | sansExemples %}
+  <url><loc>{{ "/" | absolu(site.url) }}</loc>{% if reelles.length %}<lastmod>{{ reelles[0].modifieLe | jourIso }}</lastmod>{% endif %}</url>
+  <url><loc>{{ "/videos/" | absolu(site.url) }}</loc></url>
+{%- for c in categories %}{% set reellesCat = c.videos | sansExemples %}{% if reellesCat.length %}
+  <url><loc>{{ c.url | absolu(site.url) }}</loc><lastmod>{{ reellesCat[0].modifieLe | jourIso }}</lastmod></url>
+{%- endif %}{% endfor %}
+{%- for v in reelles %}
+  <url><loc>{{ v.url | absolu(site.url) }}</loc><lastmod>{{ v.modifieLe | jourIso }}</lastmod></url>
+{%- endfor %}
+  <url><loc>{{ "/a-propos/" | absolu(site.url) }}</loc></url>
+  <url><loc>{{ "/mentions-legales/" | absolu(site.url) }}</loc></url>
+  <url><loc>{{ "/confidentialite/" | absolu(site.url) }}</loc></url>
+</urlset>

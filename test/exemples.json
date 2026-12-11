@@ -1,0 +1,38 @@
+[
+  {
+    "id": 900001,
+    "exemple": true,
+    "date_publication": "2026-12-10",
+    "pilier": "Lieux anciens & énigmes",
+    "sujet": "[Exemple] La cité engloutie que les pêcheurs voyaient par temps calme",
+    "accroche": "EXEMPLE INVENTÉ : pendant des siècles, des pêcheurs ont décrit des murs sous l'eau d'une baie. En 1970, des plongeurs ont enfin pu les mesurer.",
+    "script": "Fiche d'exemple. Par temps calme, les pêcheurs de la baie juraient voir des murs sous la surface.\n\nPendant longtemps, personne ne les a crus. Puis, en 1970, une équipe de plongeurs est descendue.\n\nAbonne-toi à NeoMystère.",
+    "patreon_gratuit": "Les murs sous la baie\n\nCeci est une fiche d'exemple, inventée pour montrer la mise en page du site. Elle sera supprimée avant la mise en ligne.\n\nPendant des siècles, les pêcheurs de la baie ont raconté la même histoire : **par temps calme**, on distinguait des alignements de pierres sous la surface. Réponds à cet email si tu connais une histoire semblable. La suite du récit est juste en dessous.",
+    "dossier_patreon": "# Le dossier complet : ce que les plongeurs ont mesuré\n\n1. Les faits établis\n\nEn 1970, une équipe de plongeurs a relevé des structures sur environ deux cents mètres.\n\n- Des blocs taillés, alignés sur deux rangées.\n- Une profondeur de six à neuf mètres.\n- Aucune inscription retrouvée.\n\n2. Ce qui reste incertain\n\nL'âge des structures n'a jamais été daté avec certitude. Plusieurs hypothèses coexistent :\n\n1. un ancien port englouti par la montée des eaux ;\n2. une formation naturelle aux cassures régulières.\n\n## Pourquoi cela compte\n\nCe type de site rappelle que le niveau de la mer a fortement varié depuis la dernière glaciation. *Tout ce texte est un exemple.*",
+    "legende_facebook": "Exemple de légende. #Mystère #Archéologie #Exemple",
+    "titre_youtube": "[Exemple] La cité engloutie de la baie",
+    "source": "https://exemple.org/source-fictive",
+    "date_fait": "1970-07-14",
+    "nom_fort": "Exemple",
+    "url_youtube": "https://www.youtube.com/watch?v=EXEMPLE0000",
+    "url_facebook": null
+  },
+  {
+    "id": 900002,
+    "exemple": true,
+    "date_publication": "2026-12-09",
+    "pilier": "Archives / Guerre froide",
+    "sujet": "[Exemple] Le rapport déclassifié sur les lumières du radar",
+    "accroche": "EXEMPLE INVENTÉ : un rapport militaire rendu public décrit des échos radar que personne n'a jamais su expliquer.",
+    "script": "Fiche d'exemple. Une nuit, trois opérateurs radar voient des échos qui ne correspondent à aucun avion.\n\nLe rapport est resté classé trente ans. Abonne-toi à NeoMystère.",
+    "patreon_gratuit": "Trois opérateurs, une nuit, et des échos sans explication\n\nCeci est une fiche d'exemple, inventée pour montrer la mise en page. Le rapport décrit une nuit où trois opérateurs radar ont suivi des échos inexpliqués.",
+    "dossier_patreon": "Le dossier complet\n\nCe qu'on sait, document à l'appui (exemple) :\n\n- Le rapport compte douze pages.\n- Il a été déclassifié trente ans après les faits.\n- **Aucune conclusion** n'y figure.\n\nTu trouveras le lien vers le document ci-dessous. Ce texte est un exemple.",
+    "legende_facebook": "Exemple. #Archives #Déclassifié",
+    "titre_youtube": "[Exemple] Le rapport radar déclassifié",
+    "source": "https://exemple.org/rapport-fictif",
+    "date_fait": "1986-03-02",
+    "nom_fort": "Exemple",
+    "url_youtube": null,
+    "url_facebook": "https://www.facebook.com/exemple/videos/0000"
+  }
+]

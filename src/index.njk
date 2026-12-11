@@ -1,0 +1,48 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/",
+  eleventyComputed: {
+    jsonld: (data) => [{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: data.site.nom,
+      description: data.site.description,
+      url: data.site.url + "/",
+      inLanguage: data.site.langue,
+    }, {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: data.site.nom,
+      slogan: data.site.devise,
+      url: data.site.url + "/",
+      logo: data.site.url + "/assets/logo-512.png",
+      sameAs: Object.values(data.site.reseaux || {}).filter(Boolean),
+    }],
+  },
+}
+---
+<section class="accueil">
+  {#- EMPLACEMENT DU LOGO (grand format) : src/assets/logo.svg #}
+  <img class="accueil__logo" src="/assets/logo.svg" alt="" width="120" height="120">
+  <h1 class="accueil__titre">{{ site.nom }}</h1>
+  <p class="accueil__devise">{{ site.devise }}</p>
+  <p class="accueil__intro">{{ site.description }}</p>
+</section>
+
+<section aria-labelledby="titre-dernieres">
+  <h2 id="titre-dernieres" class="titre-section">{{ t.dernieres }}</h2>
+  {%- set liste = videos | limite(12) %}{% include "liste.njk" %}
+  {%- if videos.length > 12 %}<p class="plus"><a href="/videos/">{{ t.voir_tout }} →</a></p>{% endif %}
+</section>
+
+<section aria-labelledby="titre-categories">
+  <h2 id="titre-categories" class="titre-section">{{ t.menu_categories }}</h2>
+  <ul class="categories">
+  {%- for c in categories %}{% if c.nombre > 0 or c.slug != site.categorie_autres.slug %}
+    <li><a href="{{ c.url }}"><span class="categories__nom">{{ c.nom }}</span><span class="categories__desc">{{ c.description }}</span><span class="categories__nb">{{ c.nombre }} {{ t.publications }}</span></a></li>
+  {%- endif %}{% endfor %}
+  </ul>
+</section>
+
+{% include "partenaires.njk" %}

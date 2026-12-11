@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ site.nom }}</title>
+  <link>{{ "/" | absolu(site.url) }}</link>
+  <atom:link href="{{ "/feed.xml" | absolu(site.url) }}" rel="self" type="application/rss+xml"/>
+  <description>{{ site.devise }} {{ site.description }}</description>
+  <language>{{ site.langue }}</language>
+  <lastBuildDate>{{ site.construitLe | dateRfc822 }}</lastBuildDate>
+{%- for v in videos | sansExemples | limite(30) %}
+  <item>
+    <title>{{ v.titre }}</title>
+    <link>{{ v.url | absolu(site.url) }}</link>
+    <guid isPermaLink="false">neomystere-{{ v.id }}</guid>
+    <pubDate>{{ v.date | dateRfc822 }}</pubDate>
+    <category>{{ v.categorie.nom }}</category>
+    <description>{{ v.accroche }}</description>
+  </item>
+{%- endfor %}
+</channel>
+</rss>

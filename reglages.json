@@ -1,0 +1,127 @@
+{
+  "_aide": "Seul fichier à modifier pour régler le site. Après modification : enregistrer, puis 'git push' (ou modifier directement sur github.com). Voir README.md, section « Régler le site ».",
+
+  "nom": "NeoMystère",
+  "devise": "Ce qu'on ne te dit pas.",
+  "description": "Mystères documentés, archives déclassifiées, phénomènes inexpliqués et faits concrets sur l'intelligence artificielle, toujours à partir d'une source réelle.",
+  "langue": "fr",
+  "locale": "fr_FR",
+
+  "_aide_url": "Adresse publique du site, sans / final. Sur GitHub Pages elle est remplie automatiquement : laisser telle quelle. À changer seulement si vous hébergez ailleurs (voir README).",
+  "url": "http://localhost:8080",
+
+  "mention_ia": "Récits et visuels créés avec l'IA",
+
+  "newsletter": {
+    "url": "https://neomystere.kit.com/",
+    "titre": "La newsletter NeoMystère",
+    "texte": "Chaque dossier complet, directement dans ta boîte mail. Gratuit, désinscription en un clic.",
+    "bouton": "Je m'inscris"
+  },
+
+  "_aide_partenaires": "Deux encarts. Mettre \"actif\": false pour en masquer un. La mention « lien partenaire » est toujours ajoutée automatiquement.",
+  "partenaires": [
+    {
+      "actif": true,
+      "titre": "[À REMPLIR] Nom du partenaire 1",
+      "texte": "[À REMPLIR] Une phrase qui présente le produit ou le service recommandé.",
+      "lien": "https://exemple.com/?ref=neomystere",
+      "bouton": "Découvrir"
+    },
+    {
+      "actif": true,
+      "titre": "[À REMPLIR] Nom du partenaire 2",
+      "texte": "[À REMPLIR] Une phrase qui présente le produit ou le service recommandé.",
+      "lien": "https://exemple.com/?ref=neomystere-2",
+      "bouton": "Découvrir"
+    }
+  ],
+
+  "reseaux": {
+    "youtube": "",
+    "tiktok": "",
+    "instagram": "",
+    "facebook": ""
+  },
+
+  "_aide_audience": "Mesure d'audience gratuite et sans cookie (GoatCounter). Laisser vide pour n'en avoir aucune. Sinon, mettre le nom choisi sur goatcounter.com, par ex. \"neomystere\".",
+  "goatcounter": "",
+
+  "_aide_categories": "Rangement automatique du champ 'pilier'. Le site cherche ces mots-clés (sans accents, en minuscules) dans le pilier, dans l'ordre des catégories ci-dessous ; la première qui correspond l'emporte. Sinon : « Autres ». Pour forcer un pilier précis, l'ajouter dans 'piliers_forces'.",
+  "categories": [
+    {
+      "slug": "intelligence-artificielle",
+      "nom": "Intelligence artificielle",
+      "description": "Des faits concrets et sourcés sur l'intelligence artificielle : études, records, usages réels, sans fantasme.",
+      "mots_cles": ["ia", "intelligence artificielle", "robot", "algorithme", "chatgpt", "machine learning", "neurone artificiel"]
+    },
+    {
+      "slug": "civilisations-perdues",
+      "nom": "Civilisations perdues",
+      "description": "Lieux anciens, cités disparues et vestiges énigmatiques, racontés à partir des fouilles et des sources historiques.",
+      "mots_cles": ["civilisation", "lieu", "ancien", "antiqu", "archeolog", "pyramide", "temple", "ruine", "cite perdue", "empire", "histoire", "megalith", "tombe"]
+    },
+    {
+      "slug": "archives-declassifiees",
+      "nom": "Archives déclassifiées",
+      "description": "Ce que révèlent les documents officiels une fois rendus publics : services secrets, armées, gouvernements.",
+      "mots_cles": ["archive", "declassifi", "secret", "cia", "fbi", "nsa", "kgb", "militaire", "gouvern", "espion", "guerre froide"]
+    },
+    {
+      "slug": "phenomenes-inexpliques",
+      "nom": "Phénomènes inexpliqués",
+      "description": "Phénomènes étranges, disparitions et observations que la science explique mal ou pas encore.",
+      "mots_cles": ["phenomene", "inexplique", "paranormal", "ovni", "ovnis", "ufo", "mystere", "etrange", "disparition", "fantome", "nature", "ciel", "ocean"]
+    }
+  ],
+  "_aide_ordre_menu": "Ordre d'affichage des catégories dans le menu et sur l'accueil (indépendant de l'ordre de rangement ci-dessus).",
+  "ordre_menu": ["civilisations-perdues", "archives-declassifiees", "phenomenes-inexpliques", "intelligence-artificielle", "autres"],
+  "categorie_autres": {
+    "slug": "autres",
+    "nom": "Autres",
+    "description": "Les sujets qui ne rentrent dans aucune case."
+  },
+  "piliers_forces": {
+    "Exemple de pilier exact": "civilisations-perdues"
+  },
+
+  "_aide_nettoyage": "Les phrases de l'introduction et du dossier qui contiennent l'une de ces expressions (sans accents, en minuscules) sont retirées à l'affichage, car elles n'ont de sens que dans l'email.",
+  "phrases_email_a_retirer": [
+    "reponds a cet email",
+    "reponds a ce mail",
+    "reponds a ce message",
+    "reponds simplement",
+    "repondez a cet email",
+    "juste en dessous",
+    "juste en-dessous",
+    "ci-dessous",
+    "plus bas dans cet email",
+    "dans cet email",
+    "dans ce mail",
+    "cet e-mail",
+    "ta boite mail",
+    "ta boite de reception",
+    "prochain email",
+    "prochain mail",
+    "dans ma prochaine lettre",
+    "clique sur le lien",
+    "desinscri"
+  ],
+
+  "editeur": {
+    "_aide": "Coordonnées de l'éditeur pour les mentions légales. Remplacer chaque [À REMPLIR].",
+    "nom": "[À REMPLIR : votre nom et prénom, ou raison sociale]",
+    "statut": "[À REMPLIR : particulier / micro-entrepreneur / société (forme, capital)]",
+    "adresse": "[À REMPLIR : adresse postale]",
+    "email": "[À REMPLIR : adresse email de contact]",
+    "siret": "[À REMPLIR si applicable : numéro SIRET, sinon supprimer la valeur]",
+    "directeur_publication": "[À REMPLIR : nom du directeur de la publication]"
+  },
+  "hebergeur": {
+    "_aide": "À mettre à jour si vous changez d'hébergeur.",
+    "nom": "GitHub, Inc.",
+    "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "telephone": "[À VÉRIFIER : numéro de téléphone de l'hébergeur, obligatoire]",
+    "site": "https://github.com"
+  }
+}

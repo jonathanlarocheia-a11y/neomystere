@@ -1,0 +1,101 @@
+---js
+{
+  pagination: { data: "videos", size: 1, alias: "video", addAllPagesToCollections: false },
+  permalink: (data) => data.video.url,
+  layout: "base.njk",
+  eleventyComputed: {
+    titrePage: (data) => data.video.titre,
+    descriptionPage: (data) => data.video.description,
+    typeOg: "article",
+    noindex: (data) => data.video.exemple,
+    jsonld: (data) => data.video.jsonld,
+  },
+}
+---
+{%- set cat = categories | trouverCategorie(video.categorie.slug) %}
+{%- set autour = cat.videos | voisins(video.id) %}
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="/">{{ t.accueil }}</a> <span aria-hidden="true">›</span> <a href="{{ cat.url }}">{{ cat.nom }}</a>
+</nav>
+
+<article class="article">
+  <header class="article__entete">
+    {%- if video.exemple %}<p class="alerte">{{ t.fiche_exemple }}</p>{% endif %}
+    <p class="article__categorie"><a class="pastille" href="{{ cat.url }}">{{ cat.nom }}</a></p>
+    <h1 class="article__titre">{{ video.titre }}</h1>
+    {%- if video.accroche %}<p class="chapo">{{ video.accroche }}</p>{% endif %}
+    <p class="article__meta">
+      {{ t.publie_le }} <time datetime="{{ video.date }}">{{ video.date | dateFr }}</time>
+      {%- if video.dateFait %} · {{ t.fait_du }} <time datetime="{{ video.dateFait }}">{{ video.dateFait | dateFr }}</time>{% endif %}
+    </p>
+    <p class="mention-ia mention-ia--article">{{ site.mention_ia }}</p>
+  </header>
+
+  {%- if video.youtubeId %}
+  <section class="video" id="video" aria-label="{{ t.video }}">
+    {#- Façade : la vidéo YouTube n'est chargée qu'au clic (aucun cookie ni traceur avant). #}
+    <div class="video__cadre" data-youtube="{{ video.youtubeId }}" data-titre="{{ video.titreVideo }}">
+      <button type="button" class="video__lancer">
+        <span class="video__icone" aria-hidden="true"></span>
+        <span>{{ t.lancer_video }}</span>
+      </button>
+    </div>
+    <p class="video__lien"><a href="{{ video.urlYoutube }}" rel="noopener">{{ t.video_youtube }}</a>{% if video.urlFacebook %} · <a href="{{ video.urlFacebook }}" rel="noopener">{{ t.video_facebook }}</a>{% endif %}</p>
+    <script>
+      document.querySelectorAll(".video__cadre").forEach(function (c) {
+        c.querySelector("button").addEventListener("click", function () {
+          var f = document.createElement("iframe");
+          f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(c.dataset.youtube) + "?autoplay=1&rel=0";
+          f.title = c.dataset.titre;
+          f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+          f.allowFullscreen = true;
+          c.replaceChildren(f);
+        });
+      });
+    </script>
+  </section>
+  {%- elif video.urlFacebook %}
+  <p class="video__seul"><a class="bouton bouton--discret" href="{{ video.urlFacebook }}" rel="noopener">▶ {{ t.video_facebook }}</a></p>
+  {%- endif %}
+
+  <div class="article__corps">
+    {{ video.introHtml | safe }}
+    {%- if video.dossierHtml %}
+    <section class="dossier" aria-label="{{ t.dossier }}">
+      {{ video.dossierHtml | safe }}
+    </section>
+    {%- endif %}
+  </div>
+
+  {%- if video.source or video.sourceTexte %}
+  <aside class="source">
+    <h2 class="source__titre">{{ t.source }}</h2>
+    {%- if video.source %}
+    <p>{% if video.nomFort %}{{ video.nomFort }} — {% endif %}<a href="{{ video.source }}" rel="noopener">{{ video.sourceDomaine }}</a></p>
+    {%- else %}
+    <p>{{ video.sourceTexte }}</p>
+    {%- endif %}
+  </aside>
+  {%- endif %}
+
+  {%- if video.scriptHtml %}
+  <details class="script">
+    <summary>{{ t.script }}</summary>
+    {{ video.scriptHtml | safe }}
+  </details>
+  {%- endif %}
+</article>
+
+{% include "partenaires.njk" %}
+
+{%- set proches = cat.videos | autres(video.id, 4) %}
+{%- if proches.length %}
+<section class="liees" aria-labelledby="titre-liees">
+  <h2 id="titre-liees" class="titre-section">{{ t.meme_categorie }} : {{ cat.nom }}</h2>
+  {%- set liste = proches %}{% include "liste.njk" %}
+  <nav class="voisins" aria-label="Navigation dans la catégorie">
+    {%- if autour.plusAncien %}<a href="{{ autour.plusAncien.url }}" rel="prev">← {{ t.precedent }} : {{ autour.plusAncien.titre }}</a>{% endif %}
+    {%- if autour.plusRecent %}<a href="{{ autour.plusRecent.url }}" rel="next">{{ t.suivant }} : {{ autour.plusRecent.titre }} →</a>{% endif %}
+  </nav>
+</section>
+{%- endif %}

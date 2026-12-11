@@ -1,0 +1,35 @@
+---js
+{
+  pagination: { data: "categories", size: 1, alias: "cat" },
+  permalink: (data) => data.cat.url,
+  layout: "base.njk",
+  eleventyComputed: {
+    titrePage: (data) => data.cat.nom,
+    descriptionPage: (data) => data.cat.description,
+    noindex: (data) => data.cat.videos.filter((v) => !v.exemple).length === 0,
+    jsonld: (data) => [{
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: data.cat.nom,
+      description: data.cat.description,
+      url: data.site.url + data.cat.url,
+      inLanguage: data.site.langue,
+      isPartOf: { "@type": "WebSite", name: data.site.nom, url: data.site.url + "/" },
+    }, {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: data.site.url + "/" },
+        { "@type": "ListItem", position: 2, name: data.cat.nom, item: data.site.url + data.cat.url },
+      ],
+    }],
+  },
+}
+---
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="/">{{ t.accueil }}</a> <span aria-hidden="true">›</span> {{ cat.nom }}</nav>
+<header class="entete-page">
+  <h1>{{ cat.nom }}</h1>
+  <p class="chapo">{{ cat.description }}</p>
+  <p class="compte">{{ cat.nombre }} {{ t.publications }}</p>
+</header>
+{%- set liste = cat.videos %}{% include "liste.njk" %}

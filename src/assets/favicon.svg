@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NeoMystère (logo provisoire)">
+  <!-- LOGO PROVISOIRE : remplacer ce fichier par le vrai logo (même nom : logo.svg). -->
+  <circle cx="50" cy="50" r="46" fill="#131B36" stroke="#D9AE57" stroke-width="4"/>
+  <path d="M50 20a14 14 0 0 1 8 25.5L64 78H36l6-32.5A14 14 0 0 1 50 20z" fill="#0B1022" stroke="#D9AE57" stroke-width="3"/>
+  <path d="M38 36c4-5 8-7 12-7s8 2 12 7c-4 5-8 7-12 7s-8-2-12-7z" fill="#F2D98F"/>
+  <circle cx="50" cy="36" r="4" fill="#0B1022"/>
+</svg>

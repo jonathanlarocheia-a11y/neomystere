@@ -1,0 +1,105 @@
+# Publication automatique de NeoMystère.
+#  - n8n envoie une fiche  -> on l'enregistre dans contenu/videos/<id>.json, puis on reconstruit le site.
+#  - une modification est poussée sur « main » (réglages, textes…) -> on reconstruit le site.
+#  - un fichier import/fiches.json est déposé -> on importe toutes ses fiches, on le retire, on reconstruit.
+#  - bouton « Run workflow » dans l'onglet Actions -> on reconstruit le site.
+name: Publier le site
+
+on:
+  repository_dispatch:
+    types: [publier-video]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enregistrer:
+    name: Enregistrer les fiches
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Écrire ou mettre à jour la fiche reçue de n8n
+        if: github.event_name == 'repository_dispatch'
+        env:
+          # Les données reçues passent par une variable, jamais par une commande : aucun risque d'injection.
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: node scripts/publier.js
+      - name: Importer import/fiches.json s'il a été déposé
+        if: hashFiles('import/fiches.json') != ''
+        run: |
+          if node scripts/importer.js import/fiches.json; then
+            git rm -q import/fiches.json
+          else
+            echo "::warning::Certaines fiches ont été refusées (détail ci-dessus). Les autres sont publiées. Le fichier import/fiches.json est conservé : corrigez-le puis déposez-le à nouveau."
+          fi
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "neomystere-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contenu/videos
+          if git diff --cached --quiet; then
+            echo "Aucun changement de contenu à enregistrer."
+            exit 0
+          fi
+          git commit -q -m "Fiches mises à jour automatiquement"
+          # Si deux envois arrivent en même temps, on se remet à jour puis on réessaie.
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 3))
+            git pull -q --rebase origin main
+          done
+          exit 1
+
+  construire:
+    name: Construire le site
+    needs: enregistrer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Adresse du site
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Construire
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deployer:
+    name: Mettre en ligne
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # Une seule mise en ligne à la fois ; la plus récente contient toujours toutes les fiches.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
