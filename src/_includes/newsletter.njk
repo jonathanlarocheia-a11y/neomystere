@@ -3,3 +3,10 @@
   <p>{{ site.newsletter.texte }}</p>
   <a class="bouton" href="{{ site.newsletter.url }}" rel="noopener">{{ site.newsletter.bouton }}</a>
 </aside>
+{%- if site.soutien %}
+<aside class="encart encart--soutien" aria-labelledby="titre-soutien">
+  <h2 id="titre-soutien" class="encart__titre">{{ site.soutien.titre }}</h2>
+  <p>{{ site.soutien.texte }}</p>
+  <a class="bouton bouton--discret" href="{{ site.soutien.lien }}" rel="noopener">{{ site.soutien.bouton }}</a>
+</aside>
+{%- endif %}

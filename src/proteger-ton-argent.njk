@@ -1,0 +1,90 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/proteger-ton-argent/",
+  titrePage: "Protège ton argent : arnaques, comptes, épargne, surveillance",
+  descriptionPage: "Le guide gratuit NeoMystère pour protéger ton argent : déjouer les arnaques au faux conseiller, sécuriser tes comptes, connaître la garantie de ton épargne et comprendre l'euro numérique.",
+  eleventyComputed: {
+    jsonld: (data) => [{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: "Protège ton argent : arnaques, comptes, épargne, surveillance",
+      inLanguage: data.site.langue,
+      url: data.site.url + "/proteger-ton-argent/",
+      publisher: { "@type": "Organization", name: data.site.nom, url: data.site.url + "/" },
+    }],
+  },
+}
+---
+{%- set argentCat = categories | trouverCategorie("argent-surveillance") %}
+{%- set arnaquesCat = categories | trouverCategorie("arnaques") %}
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="/">{{ t.accueil }}</a> <span aria-hidden="true">›</span> Protège ton argent</nav>
+
+<article class="article page-texte guide">
+  <header class="article__entete">
+    <p class="article__categorie"><span class="pastille">Guide gratuit</span></p>
+    <h1 class="article__titre">Protège ton argent</h1>
+    <p class="chapo">Les escrocs ne cassent plus les coffres : ils appellent, ils écrivent, ils imitent ta banque. Voici les réflexes qui protègent vraiment tes économies, sans jargon.</p>
+  </header>
+
+  <nav class="sommaire" aria-label="Sommaire du guide">
+    <ol>
+      <li><a href="#arnaques">Déjouer les arnaques qui vident les comptes</a></li>
+      <li><a href="#comptes">Verrouiller tes comptes en 10 minutes</a></li>
+      <li><a href="#epargne">Ce qui protège vraiment ton épargne</a></li>
+      <li><a href="#surveillance">Euro numérique et traçage : ce qui est documenté</a></li>
+      <li><a href="#victime">Tu t'es fait avoir ? Les bons numéros</a></li>
+    </ol>
+  </nav>
+
+  <div class="article__corps">
+    <h2 id="arnaques">1. Déjouer les arnaques qui vident les comptes</h2>
+    <p><strong>L'arnaque au faux conseiller bancaire</strong> est l'une des plus coûteuses. Le numéro affiché est parfois celui de ta vraie banque, car les escrocs savent le falsifier. Ils connaissent souvent ton nom et ta banque, et annoncent une « opération suspecte » pour te presser.</p>
+    <blockquote><strong>La règle d'or :</strong> ta banque ne te demandera jamais de valider une opération, de donner un code reçu par SMS ou de « sécuriser » ton argent sur un autre compte par téléphone. Au moindre doute, raccroche et rappelle le numéro inscrit au dos de ta carte.</blockquote>
+    <ul>
+      <li><strong>SMS et emails piégés</strong> : colis en attente, amende, remboursement de l'Assurance maladie, compte formation. Ne clique pas : va sur le site officiel en tapant l'adresse toi-même.</li>
+      <li><strong>Placements miracles</strong> : rendement élevé « sans risque », pression pour décider vite, contact sur les réseaux sociaux. Avant d'investir, vérifie que la société figure sur les listes officielles et pas sur les listes noires de l'AMF (amf-france.org).</li>
+      <li><strong>Faux proches en détresse</strong> : « Maman, j'ai changé de numéro, j'ai besoin d'argent ». Rappelle la personne sur son ancien numéro avant tout virement.</li>
+    </ul>
+    {%- if arnaquesCat and arnaquesCat.nombre > 0 %}
+    <p><a href="{{ arnaquesCat.url }}">Toutes nos vidéos sur les arnaques →</a></p>
+    {%- endif %}
+
+    <h2 id="comptes">2. Verrouiller tes comptes en 10 minutes</h2>
+    <ul>
+      <li><strong>Un mot de passe différent par compte</strong>, surtout pour ta banque et ta boîte mail. Un gestionnaire de mots de passe s'en souvient pour toi.</li>
+      <li><strong>Active la double validation</strong> (code ou appli en plus du mot de passe) sur ta boîte mail : c'est elle qui permet de réinitialiser tout le reste.</li>
+      <li><strong>Mets à jour</strong> ton téléphone et tes applis bancaires : les mises à jour corrigent des failles.</li>
+      <li><strong>Sur un Wi-Fi public</strong> (gare, hôtel, café), évite d'ouvrir tes comptes, ou passe par un VPN qui chiffre ta connexion.</li>
+      <li><strong>Active les alertes</strong> de ton appli bancaire pour être prévenu de chaque paiement.</li>
+    </ul>
+
+    <h2 id="epargne">3. Ce qui protège vraiment ton épargne</h2>
+    <ul>
+      <li><strong>La garantie des dépôts</strong> : si une banque française fait faillite, le Fonds de garantie des dépôts et de résolution (FGDR) rembourse jusqu'à 100 000 € par personne et par banque. Au-delà, répartir entre plusieurs banques réduit le risque.</li>
+      <li><strong>Ne mets pas tout au même endroit</strong> : livrets, assurance-vie, un peu de liquidités. Répartir, c'est limiter la casse si un support baisse ou se bloque.</li>
+      <li><strong>Garde un peu d'espèces chez toi</strong> pour quelques jours de dépenses : utile en cas de panne de carte ou de réseau.</li>
+      <li><strong>Méfie-toi des frais</strong> : un placement qui coûte 2 % par an mange une bonne partie de son rendement. Demande toujours le total des frais.</li>
+    </ul>
+    <p class="note">Ces informations sont générales et ne remplacent pas un conseil personnalisé.</p>
+
+    <h2 id="surveillance">4. Euro numérique et traçage : ce qui est documenté</h2>
+    <p>La Banque centrale européenne prépare un <strong>euro numérique</strong>, une monnaie électronique émise par elle, en complément des billets. La BCE affirme qu'il ne sera pas une monnaie « programmable » et promet un haut niveau de confidentialité. Des associations, des économistes et des parlementaires s'inquiètent pourtant de la traçabilité des paiements et de la place laissée aux espèces.</p>
+    <p>Notre position : suivre les textes officiels plutôt que les rumeurs, et défendre le droit de payer en espèces. Nos vidéos sur le sujet citent toujours leur source.</p>
+    {%- if argentCat and argentCat.nombre > 0 %}
+    <p><a href="{{ argentCat.url }}">Toutes nos vidéos argent et surveillance →</a></p>
+    {%- endif %}
+
+    <h2 id="victime">5. Tu t'es fait avoir ? Les bons numéros</h2>
+    <ol>
+      <li><strong>Fais opposition tout de suite</strong> sur ta carte : appelle ta banque, ou le serveur interbancaire au 0 892 705 705.</li>
+      <li><strong>Préviens ta banque par écrit</strong> et demande le remboursement des opérations que tu n'as pas autorisées.</li>
+      <li><strong>Porte plainte</strong> au commissariat, à la gendarmerie, ou en ligne selon le cas.</li>
+      <li><strong>Fais-toi aider</strong> : 17Cyber (17cyber.gouv.fr) et cybermalveillance.gouv.fr pour les piratages, Info Escroqueries au 0 805 805 817 (appel gratuit).</li>
+    </ol>
+  </div>
+</article>
+
+{% include "kit.njk" %}
+{%- set rubrique = "argent-surveillance" %}
+{% include "partenaires.njk" %}

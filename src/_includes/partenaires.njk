@@ -1,8 +1,10 @@
-{%- if site.partenaires.length %}
+{#- Encarts partenaires. Si « rubrique » est défini (page vidéo ou catégorie), on ne garde que les encarts prévus pour cette rubrique. #}
+{%- set choisis = site.partenaires | pourRubrique(rubrique) %}
+{%- if choisis.length %}
 <section class="partenaires" aria-labelledby="titre-partenaires">
   <h2 id="titre-partenaires" class="titre-section">{{ t.partenaires }}</h2>
   <div class="partenaires__grille">
-  {%- for p in site.partenaires %}
+  {%- for p in choisis %}
     <div class="encart encart--partenaire">
       <p class="etiquette-partenaire">{{ t.lien_partenaire }}</p>
       <h3 class="encart__titre">{{ p.titre }}</h3>

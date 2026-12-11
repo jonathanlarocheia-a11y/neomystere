@@ -1,0 +1,17 @@
+{#- Bloc « Protège ton argent » : accueil, pages des rubriques argent et arnaques. #}
+<section class="bloc-argent" aria-labelledby="titre-bloc-argent">
+  <p class="bloc-argent__surtitre">Le guide gratuit</p>
+  <h2 id="titre-bloc-argent" class="bloc-argent__titre">Protège ton argent</h2>
+  <p class="bloc-argent__intro">Faux conseillers bancaires, SMS piégés, Wi-Fi publics, traçage des paiements : les réflexes simples qui évitent de perdre ses économies.</p>
+  <ul class="bloc-argent__conseils">
+    <li><a href="/proteger-ton-argent/#arnaques"><strong>Ta banque ne te demandera jamais un code par téléphone.</strong> <span>Le réflexe qui déjoue l'arnaque au faux conseiller.</span></a></li>
+    <li><a href="/proteger-ton-argent/#comptes"><strong>Verrouille tes comptes en 10 minutes.</strong> <span>Mots de passe, double validation, Wi-Fi public.</span></a></li>
+    <li><a href="/proteger-ton-argent/#epargne"><strong>Ton épargne est garantie, mais pas sans limite.</strong> <span>Ce que couvre vraiment la garantie des dépôts.</span></a></li>
+  </ul>
+  <p class="bloc-argent__actions">
+    <a class="bouton" href="/proteger-ton-argent/">Lire le guide complet</a>
+    {%- if site.kit %}
+    <a class="bouton bouton--discret" href="{{ site.kit.lien }}" rel="noopener">{{ site.kit.titre }} · {{ site.kit.prix }}</a>
+    {%- endif %}
+  </p>
+</section>

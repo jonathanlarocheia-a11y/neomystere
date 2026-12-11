@@ -30,6 +30,8 @@
   <p class="accueil__intro">{{ site.description }}</p>
 </section>
 
+{% include "bloc-argent.njk" %}
+
 <section aria-labelledby="titre-dernieres">
   <h2 id="titre-dernieres" class="titre-section">{{ t.dernieres }}</h2>
   {%- set liste = videos | limite(12) %}{% include "liste.njk" %}

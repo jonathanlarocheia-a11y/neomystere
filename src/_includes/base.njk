@@ -53,6 +53,7 @@
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <ul>
+        <li><a class="nav__argent" href="/proteger-ton-argent/"{% if page.url == '/proteger-ton-argent/' %} aria-current="page"{% endif %}>Protège ton argent</a></li>
         {%- for c in categories %}{% if c.nombre > 0 or c.slug != site.categorie_autres.slug %}
         <li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.nom }}</a></li>
         {%- endif %}{% endfor %}
@@ -65,7 +66,7 @@
 <main id="contenu" class="largeur">
 {{ content | safe }}
 
-{% include "newsletter.njk" %}
+{%- if not video %}{% include "newsletter.njk" %}{% endif %}
 </main>
 
 <footer class="pied">
@@ -73,6 +74,8 @@
     <p class="mention-ia">{{ site.mention_ia }}</p>
     <p class="pied__devise">{{ site.nom }} — {{ site.devise }}</p>
     <ul class="pied__liens">
+      <li><a href="/proteger-ton-argent/">Protège ton argent</a></li>
+      {%- if site.soutien %}<li><a href="{{ site.soutien.lien }}" rel="noopener">Soutenir</a></li>{% endif %}
       <li><a href="/videos/">{{ t.toutes }}</a></li>
       <li><a href="/a-propos/">{{ t.a_propos }}</a></li>
       <li><a href="/mentions-legales/">{{ t.mentions }}</a></li>

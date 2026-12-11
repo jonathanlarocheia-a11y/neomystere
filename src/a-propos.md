@@ -10,11 +10,11 @@ descriptionPage: "Comment NeoMystère choisit ses sujets, vérifie ses sources e
 
 # À propos de {{ site.nom }}
 
-<p class="chapo">{{ site.devise }} Chaque jour, une vidéo courte et un dossier complet sur un mystère documenté ou un fait concret sur l'intelligence artificielle.</p>
+<p class="chapo">{{ site.devise }} Chaque jour, une vidéo courte et un dossier complet : ce qui menace ton argent, les arnaques qui circulent, ou un mystère documenté.</p>
 
 ## Ce que nous publions
 
-{{ site.nom }} publie chaque jour une vidéo d'environ une minute sur YouTube, TikTok, Instagram et Facebook. Les sujets se rangent en quatre familles :
+{{ site.nom }} publie chaque jour une vidéo d'environ une minute sur YouTube, TikTok, Instagram et Facebook. Les sujets se rangent en plusieurs familles :
 {%- for c in categories %}{% if c.slug != site.categorie_autres.slug %}
 - **[{{ c.nom }}]({{ c.url }})** : {{ c.description }}
 {%- endif %}{% endfor %}

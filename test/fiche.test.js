@@ -94,3 +94,12 @@ test("bout en bout : envoi n8n, second envoi, import", () => {
   assert.equal(JSON.parse(fs.readFileSync(path.join(dossier, "154.json"), "utf8")).accroche, "Corrigée");
   fs.rmSync(dossier, { recursive: true });
 });
+
+test("rubriques argent et arnaques", () => {
+  const cat = (pilier) => categorieDe({ pilier }, reglages).slug;
+  assert.equal(cat("Contrôle financier"), "argent-surveillance");
+  assert.equal(cat("Traçage / Euro numérique"), "argent-surveillance");
+  assert.equal(cat("Arnaque"), "arnaques");
+  assert.equal(cat("IA / Corps & Santé"), "intelligence-artificielle");
+  assert.equal(cat("Prophéties"), "phenomenes-inexpliques");
+});

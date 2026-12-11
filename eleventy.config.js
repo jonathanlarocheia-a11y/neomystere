@@ -44,6 +44,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("trouverCategorie", (categories, slug) => categories.find((c) => c.slug === slug));
   eleventyConfig.addFilter("sansExemples", (liste) => liste.filter((v) => !v.exemple));
   eleventyConfig.addFilter("limite", (liste, n) => liste.slice(0, n));
+  // Encarts partenaires d'une rubrique (sans rubrique : tous). Un encart sans « categories » s'affiche partout.
+  eleventyConfig.addFilter("pourRubrique", (liste, slug) =>
+    !slug ? liste : liste.filter((p) => !p.categories || !p.categories.length || p.categories.includes(slug)));
+  eleventyConfig.addFilter("rubriqueArgent", (slug) => ["argent-surveillance", "arnaques"].includes(slug));
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
