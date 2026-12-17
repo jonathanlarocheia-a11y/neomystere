@@ -237,3 +237,7 @@ npm run publier -- test/fiche-153.json   # simule un envoi de n8n
 **Limites de GitHub Pages.** Le site peut peser jusqu'à 1 Go et le trafic conseillé va jusqu'à 100 Go par mois. C'est très au-dessus des besoins d'un site de texte comme celui-ci.
 
 **Le jeton n8n a expiré.** Les publications échouent avec le code 401 dans n8n. Créez un nouveau jeton (CONTRAT-N8N.md, § 4) et remplacez-le dans l'identifiant « GitHub NeoMystère » de n8n.
+
+## Les grands guides (un tous les 15 jours)
+
+Chaque guide est un fichier Markdown dans `src/guides/` ; son nom de fichier devient l'adresse `/guides/<nom>/`. Copier le guide précédent et remplir l'en-tête : `numero`, `titre`, `description`, `chapo`, `publie` et `date` (AAAA-MM-JJ), `rubrique`, `sommaire` (id + titre de chaque partie) et `sources` (organisme, titre, date, url). Ajouter `brouillon: true` pour qu'un guide ne soit pas publié. Règle : aucun conseil de placement, uniquement de la protection, et chaque fait renvoie à une source.

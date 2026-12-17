@@ -13,6 +13,11 @@ eleventyExcludeFromCollections: true
 {%- for v in reelles %}
   <url><loc>{{ v.url | absolu(site.url) }}</loc><lastmod>{{ v.modifieLe | jourIso }}</lastmod></url>
 {%- endfor %}
+  <url><loc>{{ "/proteger-ton-argent/" | absolu(site.url) }}</loc></url>
+  <url><loc>{{ "/guides/" | absolu(site.url) }}</loc></url>
+{%- for g in collections.guide %}
+  <url><loc>{{ g.url | absolu(site.url) }}</loc><lastmod>{{ g.data.publie | jourIso }}</lastmod></url>
+{%- endfor %}
   <url><loc>{{ "/a-propos/" | absolu(site.url) }}</loc></url>
   <url><loc>{{ "/mentions-legales/" | absolu(site.url) }}</loc></url>
   <url><loc>{{ "/confidentialite/" | absolu(site.url) }}</loc></url>
