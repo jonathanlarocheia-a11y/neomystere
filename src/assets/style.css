@@ -178,3 +178,8 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
   .marque__devise { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.liste-guides { list-style: none; padding: 0; }
+.liste-guides li { margin: 0 0 1.1rem; }
+.sources { font-size: .9rem; color: var(--ivoire-doux); }
+.sources li { margin: .3rem 0; }
+.reflexes li { margin: .45rem 0; }

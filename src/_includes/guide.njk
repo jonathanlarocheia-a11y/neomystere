@@ -1,0 +1,54 @@
+---
+layout: base.njk
+---
+{#- Mise en page d'un grand guide. Champs attendus : titre, chapo, description, publie (AAAA-MM-JJ), date (même valeur, pour le tri), numero, sommaire [{id, titre}], sources [{titre, organisme, date, url}]. #}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": titre,
+  "description": description,
+  "datePublished": publie | jourIso,
+  "inLanguage": site.langue,
+  "url": page.url | absolu(site.url),
+  "publisher": { "@type": "Organization", "name": site.nom, "url": site.url + "/" }
+} | jsonLd | safe }}</script>
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="/">{{ t.accueil }}</a> <span aria-hidden="true">›</span> <a href="/guides/">Les grands guides</a> <span aria-hidden="true">›</span> {{ titre }}</nav>
+
+<article class="article page-texte guide">
+  <header class="article__entete">
+    <p class="article__categorie"><span class="pastille">Grand guide{% if numero %} n° {{ numero }}{% endif %}</span> <time datetime="{{ publie | jourIso }}">{{ publie | dateFr }}</time></p>
+    <h1 class="article__titre">{{ titre }}</h1>
+    {%- if chapo %}<p class="chapo">{{ chapo }}</p>{% endif %}
+  </header>
+
+  {%- if sommaire and sommaire.length %}
+  <nav class="sommaire" aria-label="Sommaire du guide">
+    <ol>
+    {%- for s in sommaire %}
+      <li><a href="#{{ s.id }}">{{ s.titre }}</a></li>
+    {%- endfor %}
+    </ol>
+  </nav>
+  {%- endif %}
+
+  <div class="article__corps">
+    {{ content | safe }}
+
+    <p class="note">Ce guide parle de protection et de prévention, pas de placement : NeoMystère ne recommande aucun produit financier, aucune action, aucune cryptomonnaie. Ces informations sont générales et ne remplacent pas l'avis de ta banque ou d'un professionnel.</p>
+
+    {%- if sources and sources.length %}
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+    {%- for s in sources %}
+      <li>{{ s.organisme }}, « <a href="{{ s.url }}" rel="noopener">{{ s.titre }}</a> »{% if s.date %}, {{ s.date }}{% endif %}.</li>
+    {%- endfor %}
+    </ol>
+    {%- endif %}
+
+    <p><a href="/proteger-ton-argent/">Lire aussi le guide « Protège ton argent » →</a></p>
+  </div>
+</article>
+
+{% include "kit.njk" %}
+{%- set rubrique = rubrique or "arnaques" %}
+{% include "partenaires.njk" %}

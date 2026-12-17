@@ -1,0 +1,29 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/guides/",
+  titrePage: "Les grands guides : argent, arnaques et IA",
+  descriptionPage: "Un grand guide gratuit tous les 15 jours pour te protéger des arnaques, des pièges de l'IA et sécuriser ton argent. Sources officielles, aucun conseil de placement.",
+}
+---
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="/">{{ t.accueil }}</a> <span aria-hidden="true">›</span> Les grands guides</nav>
+
+<article class="article page-texte">
+  <header class="article__entete">
+    <h1 class="article__titre">Les grands guides</h1>
+    <p class="chapo">Tous les 15 jours, un dossier complet pour te protéger : arnaques, pièges de l'IA, sécurité de ton argent. Chaque fait est sourcé. Aucun conseil de placement, uniquement de la protection.</p>
+  </header>
+  <div class="article__corps">
+    {%- set guides = collections.guide | reverse %}
+    {%- if guides.length %}
+    <ul class="liste-guides">
+    {%- for g in guides %}
+      <li><a href="{{ g.url }}"><strong>{% if g.data.numero %}N° {{ g.data.numero }} · {% endif %}{{ g.data.titre }}</strong></a><br><span class="note">{{ g.data.publie | dateFr }} — {{ g.data.description }}</span></li>
+    {%- endfor %}
+    </ul>
+    {%- else %}
+    <p>Le premier guide arrive très bientôt.</p>
+    {%- endif %}
+    <p><a href="/proteger-ton-argent/">Le guide de base : « Protège ton argent » →</a></p>
+  </div>
+</article>
