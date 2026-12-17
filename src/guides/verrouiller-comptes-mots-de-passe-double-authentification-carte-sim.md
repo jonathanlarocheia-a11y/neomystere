@@ -1,6 +1,4 @@
 ---
-brouillon: true
-fichier: "verrouiller-comptes-mots-de-passe-double-authentification-vol-carte-si"
 numero: 2
 titre: "Mots de passe, double validation, vol de carte SIM : le guide pour verrouiller tes comptes en ligne"
 description: "Mots de passe solides, double validation, vol de carte SIM : les règles officielles pour verrouiller tes comptes en ligne et les bons réflexes si on te pirate."
