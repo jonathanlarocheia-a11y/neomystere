@@ -172,18 +172,15 @@ Deux images dérivées du logo provisoire sont à refaire avec le vrai logo. Je 
 
 ## 7. Ajouter un nom de domaine
 
-Faites-le seulement quand vous l'aurez acheté. Exemple avec `neomystere.fr` :
+Le site est hébergé gratuitement sur **Cloudflare Pages** (`https://neomystere.pages.dev`). Cloudflare le reconstruit tout seul à chaque modification de la branche `main`, y compris les fiches envoyées par n8n. L'ancienne adresse GitHub Pages redirige automatiquement vers la nouvelle.
 
-1. Dans le dépôt, allez dans **Settings**, puis **Pages**, puis **Custom domain**. Saisissez `neomystere.fr` et cliquez sur **Save**.
-2. Chez le vendeur du domaine, dans la zone DNS, créez :
-   - quatre enregistrements **A** pour `@` : `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` ;
-   - un enregistrement **CNAME** pour `www`, vers `COMPTE.github.io`.
-3. Après la propagation (de quelques minutes à 24 h), cochez **Enforce HTTPS** dans **Settings**, puis **Pages**.
-4. Relancez la publication : onglet **Actions**, puis **Publier le site**, puis **Run workflow**.
+Si vous achetez un jour un nom de domaine (par exemple `neomystere.fr`) :
 
-Toutes les adresses du site (canonical, sitemap, RSS, Open Graph) passent alors automatiquement sur le nouveau domaine, sans rien modifier. Les adresses officielles se trouvent dans la [documentation GitHub](https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site).
+1. Dans Cloudflare, ouvrez **Workers & Pages**, le projet `neomystere`, puis **Custom domains** et **Set up a custom domain**. Suivez les instructions (Cloudflare indique les réglages DNS à faire).
+2. Dans **Settings**, puis **Environment variables**, remplacez `SITE_URL` par la nouvelle adresse.
+3. Dans `reglages.json`, remplacez `url` par la nouvelle adresse (pour la redirection de l'ancienne adresse).
 
-Déclarez ensuite le site dans **Google Search Console** et indiquez-y le sitemap : `https://neomystere.fr/sitemap.xml`.
+Déclarez ensuite le site dans **Google Search Console** avec le sitemap : `https://VOTRE-ADRESSE/sitemap.xml`.
 
 ---
 

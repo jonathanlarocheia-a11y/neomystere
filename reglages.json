@@ -7,8 +7,8 @@
   "langue": "fr",
   "locale": "fr_FR",
 
-  "_aide_url": "Adresse publique du site, sans / final. Sur GitHub Pages elle est remplie automatiquement : laisser telle quelle. À changer seulement si vous hébergez ailleurs (voir README).",
-  "url": "http://localhost:8080",
+  "_aide_url": "Adresse publique du site, sans / final. Le site est hébergé sur Cloudflare Pages. À changer si vous prenez un nom de domaine (voir README).",
+  "url": "https://neomystere.pages.dev",
 
   "mention_ia": "Récits et visuels créés avec l'IA",
 
