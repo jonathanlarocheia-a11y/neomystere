@@ -54,7 +54,7 @@
     <nav class="nav" aria-label="Navigation principale">
       <ul>
         <li><a class="nav__argent" href="/proteger-ton-argent/"{% if page.url == '/proteger-ton-argent/' %} aria-current="page"{% endif %}>Protège ton argent</a></li>
-        <li><a href="/guides/"{% if page.url.startsWith('/guides/') %} aria-current="page"{% endif %}>Grands guides</a></li>
+        <li><a href="/guides/"{% if page.url and page.url.startsWith('/guides/') %} aria-current="page"{% endif %}>Grands guides</a></li>
         {%- for c in categories %}{% if c.nombre > 0 or c.slug != site.categorie_autres.slug %}
         <li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.nom }}</a></li>
         {%- endif %}{% endfor %}

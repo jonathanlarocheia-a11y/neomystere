@@ -14,6 +14,9 @@ export default function (eleventyConfig) {
     "node_modules/@fontsource-variable/cinzel/files/cinzel-latin-ext-wght-normal.woff2": "assets/fonts/cinzel-ext.woff2",
   });
 
+  // Brouillons des grands guides : en attente du bouton « Publier » sur Telegram, jamais construits.
+  eleventyConfig.ignores.add("src/guides/brouillons/**");
+
   // Reconstruire quand une fiche ou les réglages changent (mode « npm start »).
   eleventyConfig.addWatchTarget("contenu/");
   eleventyConfig.addWatchTarget("reglages.json");
