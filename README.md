@@ -32,7 +32,7 @@ Dans l'ordre :
 - [ ] **Activer GitHub Pages** (§ 3).
 - [ ] **Créer le jeton GitHub et brancher n8n** (§ 4 et [CONTRAT-N8N.md](CONTRAT-N8N.md)).
 - [ ] **Importer les quelque 110 vidéos déjà publiées** (§ 5).
-- [ ] **Supprimer les deux fiches d'exemple** : `contenu/videos/900001.json` et `contenu/videos/900002.json` (§ 6).
+- [x] **Supprimer les deux fiches d'exemple** : `contenu/videos/900001.json` et `contenu/videos/900002.json` (§ 6). Fait le 17/12/2026.
 - [ ] **Remplir vos coordonnées d'éditeur** dans `reglages.json`, partie `"editeur"`, et le téléphone de l'hébergeur. Cherchez `[À REMPLIR` et `[À VÉRIFIER`.
 - [ ] **Remplir les deux encarts partenaires** dans `reglages.json`, partie `"partenaires"`.
 - [ ] **Remplacer le logo provisoire** (§ 6).
