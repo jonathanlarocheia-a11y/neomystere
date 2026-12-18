@@ -172,7 +172,7 @@ Deux images dérivées du logo provisoire sont à refaire avec le vrai logo. Je 
 
 ## 7. Ajouter un nom de domaine
 
-Le site est hébergé gratuitement sur **Cloudflare Pages** (`https://neomystere.pages.dev`). Cloudflare le reconstruit tout seul à chaque modification de la branche `main`, y compris les fiches envoyées par n8n. L'ancienne adresse GitHub Pages redirige automatiquement vers la nouvelle.
+Le site est hébergé gratuitement sur **Cloudflare Pages** (`https://neomystere.com`, adresse technique `https://neomystere.pages.dev` qui renvoie vers le domaine). Cloudflare le reconstruit tout seul à chaque modification de la branche `main`, y compris les fiches envoyées par n8n. L'ancienne adresse GitHub Pages redirige automatiquement vers la nouvelle.
 
 Si vous achetez un jour un nom de domaine (par exemple `neomystere.fr`) :
 
