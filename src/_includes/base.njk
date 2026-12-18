@@ -10,6 +10,8 @@
 <title>{{ titreComplet }}</title>
 <meta name="description" content="{{ descriptionPage }}">
 <link rel="canonical" href="{{ canonique }}">
+{#- Anciennes adresses (neomystere.pages.dev, www.) : on renvoie vers l'adresse officielle. #}
+<script>(function(){var h=location.hostname,c={{ site.url | dump | safe }};if(c&&(h==="neomystere.pages.dev"||h==="www.neomystere.com")&&c.indexOf(h)<0){location.replace(c+location.pathname+location.search+location.hash);}})();</script>
 {%- if noindex %}
 <meta name="robots" content="noindex, follow">
 {%- endif %}
