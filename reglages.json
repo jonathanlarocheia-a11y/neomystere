@@ -16,7 +16,9 @@
     "url": "https://neomystere.kit.com/",
     "titre": "La newsletter NeoMystère",
     "texte": "Chaque soir à 18h, le dossier complet de la vidéo du jour dans ta boîte mail : les arnaques qui circulent, ce qui change pour ton argent, les mystères documentés. Gratuit, désinscription en un clic.",
-    "bouton": "Je m'inscris"
+    "bouton": "Je m'inscris",
+    "_aide_compteur": "Compteur d'inscrits (mis à jour par n8n dans contenu/abonnes.json). Il reste masqué tant que le nombre est sous compteur_min.",
+    "compteur_min": 100
   },
 
   "_aide_partenaires": "Encarts partenaires. 'categories' = rubriques où l'encart s'affiche (sur l'accueil et le guide, tous les encarts actifs s'affichent). Mettre \"actif\": false pour en masquer un. La mention « lien partenaire » est toujours ajoutée automatiquement.",

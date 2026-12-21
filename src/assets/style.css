@@ -163,6 +163,8 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .bloc-argent__conseils span { font-size: .88rem; color: var(--ivoire-doux); }
 .bloc-argent__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; }
 .encart--appel { margin: 2.5rem auto 0; max-width: var(--lecture); border-color: var(--or); text-align: center; background: linear-gradient(160deg, #1a2547, var(--encre) 70%); }
+.compteur-inscrits { margin: 0 0 .6rem; font-size: .95rem; color: var(--or); }
+.compteur-inscrits strong { font-size: 1.15rem; }
 .encart__second { margin: .9rem 0 0 !important; font-size: .9rem; }
 .encart--soutien { margin: 1.25rem auto 0; max-width: var(--lecture); text-align: center; }
 .encart--kit { margin: 2rem auto 0; max-width: var(--lecture); border-color: var(--or); }
