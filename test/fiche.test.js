@@ -103,3 +103,13 @@ test("rubriques argent et arnaques", () => {
   assert.equal(cat("IA / Corps & Santé"), "intelligence-artificielle");
   assert.equal(cat("Prophéties"), "phenomenes-inexpliques");
 });
+
+test("compteur d'inscrits arrondi vers le bas et masqué sous le seuil", async () => {
+  const { compteurInscrits } = await import("../lib/fiche.js");
+  assert.equal(compteurInscrits(42), null);
+  assert.equal(compteurInscrits("abc"), null);
+  assert.equal(compteurInscrits(347).arrondi, 340);
+  assert.equal(compteurInscrits(1289).arrondi, 1200);
+  assert.equal(compteurInscrits(1289).texte, "1\u202f200");
+  assert.equal(compteurInscrits(80, 50).arrondi, 80);
+});

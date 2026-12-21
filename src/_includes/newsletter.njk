@@ -1,5 +1,6 @@
 <aside class="encart encart--newsletter" aria-labelledby="titre-newsletter">
   <h2 id="titre-newsletter" class="encart__titre">{{ site.newsletter.titre }}</h2>
+  {%- if site.inscrits %}<p class="compteur-inscrits"><strong>{{ site.inscrits.texte }}+</strong> lecteurs reçoivent déjà le dossier du soir</p>{% endif %}
   <p>{{ site.newsletter.texte }}</p>
   <a class="bouton" href="{{ site.newsletter.url }}" rel="noopener">{{ site.newsletter.bouton }}</a>
 </aside>
