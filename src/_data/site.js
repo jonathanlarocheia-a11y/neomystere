@@ -15,6 +15,7 @@ export default function () {
     soutien: r.soutien && r.soutien.actif && r.soutien.lien ? r.soutien : null,
     kit: r.kit && r.kit.actif && r.kit.lien ? r.kit : null,
     inscrits: abonnes ? compteurInscrits(abonnes.total, seuil) : null,
+    reseaux: r.newsletter ? compteurInscrits(r.newsletter.abonnes_reseaux, 1) : null,
     annee: new Date().getFullYear(),
     construitLe: new Date().toISOString(),
   };
